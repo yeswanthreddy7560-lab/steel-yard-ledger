@@ -1,74 +1,52 @@
-# Public site setup
+# Public site setup (free, no credit card)
 
-The page at `/` for visitors who are **not** signed in is now a real, indexable
-public site instead of a sign-in gateway. Signed-in users still land on the
-private catalogue, and the private routes remain blocked in `robots.txt`.
+## Live address
 
-Files involved:
+**<https://yeswanthreddy7560-lab.github.io/steel-yard-ledger/>**
 
-- `views/welcome.html` — public page content, SEO tags and structured data
-- `public/public-site.css` — styles for the stock board, account steps, FAQ and contact
-- `src/routes/pages.js` — serves the page and fills the generated tokens
-- `src/routes/seo.js` — generated `robots.txt` and `sitemap.xml`
+This is a free GitHub Pages site. It is deployed automatically by
+`.github/workflows/pages.yml` whenever `main` is updated. GitHub Pages was
+configured with source "GitHub Actions"; no payment method is involved.
 
-## 1. Replace the placeholders
+The files that make up the live site are in `public-site/`:
 
-Open `views/welcome.html` and replace **every** occurrence of these tokens with
-your real details. They appear both in the visible page and inside the JSON-LD
-structured-data block — replace them in both places.
+| File | Purpose |
+| --- | --- |
+| `public-site/index.html` | All page content, SEO tags and structured data |
+| `public-site/styles.css`, `landing.css`, `public-site.css` | Styling |
+| `public-site/fonts/` | Self-hosted fonts |
 
-| Token | What to put there | Example |
-| --- | --- | --- |
-| `__BUSINESS_NAME__` | Trading name | Sai Hardware Items |
-| `__CITY__` | Town/city you serve | Vijayawada |
-| `__REGION__` | State | Andhra Pradesh |
-| `__ADDRESS__` | Yard street address | 12 Main Road, Industrial Estate |
-| `__POSTAL_CODE__` | PIN code | 520001 |
-| `__PHONE__` | Phone number as shown to customers | +91 98765 43210 |
-| `__PHONE_DIGITS__` | Same number, digits only, for the `tel:` link | +919876543210 |
-| `__EMAIL__` | Contact email | counter@example.com |
-| `__LATITUDE__` | Yard latitude | 16.5062 |
-| `__LONGITUDE__` | Yard longitude | 80.6480 |
-| `__OPEN_TIME__` | Opening time, 24-hour | 09:00 |
-| `__CLOSE_TIME__` | Closing time, 24-hour | 18:00 |
+## Editing the live page
 
-**Do not edit** `__CANONICAL_ORIGIN__`, `__CANONICAL_HOST__` or `__CSP_NONCE__`.
-The server fills those at request time from `CANONICAL_HOST` / `CANONICAL_ORIGIN`.
+Edit `public-site/index.html` directly, commit, and push. The site updates
+within a minute or two.
 
-> `src/routes/pages.js` reads `welcome.html` once when the server starts.
-> **Restart the server after editing the file**, or you will keep seeing the old page.
+The business name is **Sai Hardware Items**, taken from the project stylesheet
+header. No address, phone number or city appears on the live page because none
+are recorded in the repo. To add them, edit the contact section and the
+`HardwareStore` structured-data block in `index.html`, then push.
 
-The codebase's style sheet header refers to the business as *Sai Hardware Items*.
-If that is correct, use it for `__BUSINESS_NAME__`.
+The app's server-rendered template `views/welcome.html` is a separate page with
+`__TOKEN__` placeholders. It is served at `https://steel-yard-ledger.fly.dev/`
+only when that app is deployed. Its generated tokens (`__CANONICAL_ORIGIN__`,
+`__CANONICAL_HOST__`, `__CSP_NONCE__`) are filled by `src/routes/pages.js`.
 
-## 2. Check the page
+## Getting found in search
 
-- Visit `/` in a private/incognito window — you should see the public site, not the sign-in page.
-- View source and confirm no `__...__` tokens remain.
-- Run the page through Google's [Rich Results Test](https://search.google.com/test/rich-results)
-  to confirm the local-business and FAQ structured data are valid.
-- Submit `https://steel-yard-ledger.fly.dev/sitemap.xml` in Google Search Console.
+1. Open <https://search.google.com/search-console> → **URL Inspection**.
+2. Paste `https://yeswanthreddy7560-lab.github.io/steel-yard-ledger/` and choose
+   **Request indexing**.
+3. Search for the exact business name after a few days. A `github.io` address
+   can be indexed and ranked, but a custom domain would rank better later.
+4. For local "near me" searches, add the business to Google Business Profile
+   with the same name used on the page.
 
-## 3. What actually makes it rank
+No code change can guarantee a top position. Rankings come from relevance,
+local signals, reviews and time.
 
-No code change can put a site at the top of search results. Rankings are decided
-by Google/Bing from relevance, authority and local signals. Do these things too:
+## Why the old fly.dev address still shows the old page
 
-1. **Create a Google Business Profile** for the yard. This is the biggest factor for
-   "near me" and city searches on mobile. Use the exact same name, address and phone
-   number on the profile and on this page.
-2. **Get reviews** from trade customers with links to the profile.
-3. **List the business in local directories** with identical name/address/phone details.
-4. **Use a custom domain** instead of `steel-yard-ledger.fly.dev`, then set
-   `CANONICAL_HOST` and `CANONICAL_ORIGIN` in the environment and redeploy.
-5. **Add real content over time** — product guides, size/weight tables, buying advice.
-   Search engines reward pages that answer specific questions.
-6. **Be patient.** New sites normally take weeks to months to gain stable rankings.
-
-## 4. Keep the private data private
-
-The public page deliberately contains **no prices, no customer names and no stock
-counts**, and links to the sign-in/request pages only. Do not paste live ledger
-data onto the public page. The private catalogue keeps its `noindex` tag, and
-`/admin`, `/catalogue`, `/customers`, `/orders` and `/api/` stay disallowed in
-`robots.txt`.
+Fly.io ended the free trial on this account and requires a credit card, so the
+app cannot be redeployed for free. Its existing machine still serves the old
+`views/welcome.html` template. The private catalogue and its `robots.txt`
+rules are unchanged; nothing private is published on the free site.
