@@ -1,6 +1,8 @@
 # Steel Yard Ledger — Alpha
 
-**Live:** <https://steel-yard-ledger.fly.dev> (Fly.io; `/api/health` returns `200`).
+**Public site (free, indexable):** <https://yeswanthreddy7560-lab.github.io/steel-yard-ledger/>
+
+**Private app:** <https://steel-yard-ledger.fly.dev> (Fly.io; requires a paid account to redeploy; `/api/health` returns `200` when running).
 
 A **private** web application for the material and hardware master list (215
 items in the seed data, 217 in the live Firestore catalogue). Nothing is

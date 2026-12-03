@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yeswanthreddy7560-lab.github.io/steel-yard-ledger/sitemap.xml
